@@ -132,10 +132,33 @@ func (s *suite) call(op operation) (any, error) {
 		}
 	}
 	method := builder.MethodByName(verbName(op.verb))
+	template := urlTemplate(builder)
+	if op.verb == "GET" && strings.Contains(template, "/subscriptions/{id}") {
+		if id := s.ids["/api/subscriptions"]; id != "" {
+			params := builder.Elem().FieldByName("PathParameters")
+			if params.IsValid() && params.Kind() == reflect.Map {
+				key := reflect.ValueOf("id")
+				previous := params.MapIndex(key)
+				params.SetMapIndex(key, reflect.ValueOf(id))
+				defer func() {
+					if previous.IsValid() {
+						params.SetMapIndex(key, previous)
+					}
+				}()
+			}
+		}
+	}
 	args := make([]reflect.Value, 0, method.Type().NumIn())
 	args = append(args, reflect.ValueOf(s.ctx))
 	for i := 1; i < method.Type().NumIn(); i++ {
-		args = append(args, s.argument(method.Type().In(i)))
+		argType := method.Type().In(i)
+		if strings.Contains(template, "/subscriptions/{id}/invoices") {
+			if id := s.ids["/api/subscriptions"]; id != "" {
+				args = append(args, invoiceConfig(argType, id))
+				continue
+			}
+		}
+		args = append(args, s.argument(argType))
 	}
 	out := method.Call(args)
 	var value any
@@ -153,6 +176,24 @@ func (s *suite) call(op operation) (any, error) {
 		}
 	}
 	return value, err
+}
+
+func invoiceConfig(argType reflect.Type, id string) reflect.Value {
+	if argType.Kind() != reflect.Pointer {
+		return reflect.Zero(argType)
+	}
+	cfg := reflect.New(argType.Elem())
+	queryField := cfg.Elem().FieldByName("QueryParameters")
+	if !queryField.IsValid() || queryField.Kind() != reflect.Pointer {
+		return cfg
+	}
+	query := reflect.New(queryField.Type().Elem())
+	idField := query.Elem().FieldByName("Id")
+	if idField.IsValid() && idField.Kind() == reflect.Pointer && idField.Type().Elem().Kind() == reflect.String {
+		idField.Set(reflect.ValueOf(&id))
+	}
+	queryField.Set(query)
+	return cfg
 }
 
 func (s *suite) idFor(parentPath string) string {

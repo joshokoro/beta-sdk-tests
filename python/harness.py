@@ -144,7 +144,7 @@ def _placeholder(annotation: Any) -> Any:
     return "beta-sdk"
 
 
-def _query_config(builder: Any, method: Callable[..., Any]) -> Any:
+def _query_config(builder: Any, method: Callable[..., Any], subscription_id: str | None = None) -> Any:
     template = getattr(builder, "url_template", "") or ""
     required = {
         name
@@ -174,6 +174,9 @@ def _query_config(builder: Any, method: Callable[..., Any]) -> Any:
     mapper = getattr(query, "get_query_parameter", None)
     for field in dataclasses.fields(query_type):
         mapped = mapper(field.name) if callable(mapper) else field.name
+        if subscription_id and "invoices" in template and mapped == "id":
+            setattr(query, field.name, subscription_id)
+            continue
         if mapped not in required and field.name not in required:
             continue
         setattr(query, field.name, _placeholder(field_types.get(field.name, str)))
@@ -222,8 +225,17 @@ def _body(method: Callable[..., Any]) -> Any:
     return _model(text, method)
 
 
-async def _call(builder: Any, method_name: str) -> Any:
+def _uses_listed_subscription(operation: str, method_name: str) -> bool:
+    return method_name == "get" and ".subscriptions.by_id" in operation
+
+
+async def _call(builder: Any, method_name: str, subscription_id: str | None = None) -> Any:
     method = getattr(builder, method_name)
+    params = getattr(builder, "path_parameters", None)
+    previous_id = None
+    if subscription_id and isinstance(params, dict) and "id" in params:
+        previous_id = params["id"]
+        params["id"] = subscription_id
     signature = inspect.signature(method)
     kwargs: dict[str, Any] = {}
     for name, param in signature.parameters.items():
@@ -231,14 +243,18 @@ async def _call(builder: Any, method_name: str) -> Any:
             continue
         if name == "request_configuration" or param.default is None:
             if name == "request_configuration":
-                kwargs[name] = _query_config(builder, method)
+                kwargs[name] = _query_config(builder, method, subscription_id)
                 continue
         if name == "body":
             kwargs[name] = _body(method)
             continue
         if param.default is inspect.Parameter.empty:
-            kwargs[name] = MISSING_ID
-    return await method(**kwargs)
+            kwargs[name] = subscription_id or MISSING_ID
+    try:
+        return await method(**kwargs)
+    finally:
+        if previous_id is not None and isinstance(params, dict):
+            params["id"] = previous_id
 
 
 def _navigators(builder: Any) -> list[tuple[str, Any]]:
@@ -350,12 +366,17 @@ async def run_mode(mode: str, api_key: str) -> Report:
     async with Salable(api_key, **kwargs) as client:
         report.api_version = client.api_version
         operations = discover(client.api)
+        operations.sort(key=lambda item: (".subscriptions.by_id" in item[0], item[0] != "api.subscriptions.get", item[0]))
         created: dict[str, str] = {}
+        subscription_id: str | None = None
         for name, builder, method_name in operations:
+            listed = subscription_id if _uses_listed_subscription(name, method_name) else None
             try:
-                value = await _call(builder, method_name)
+                value = await _call(builder, method_name, listed)
                 report.add(name, None)
                 item_id = _created_id(value)
+                if name == "api.subscriptions.get" and item_id:
+                    subscription_id = item_id
                 if item_id and name.endswith(".post"):
                     created[name] = item_id
             except Exception as error:
