@@ -24,6 +24,20 @@ go run .
 
 A non-zero exit means the SDK could not build the request or decode the response, or the pinned client and the explicit `v1` client disagreed on whether a call failed that way. HTTP 4xx and 5xx are printed. A 401 on one route means that key is not allowed to call it. A 5xx is the server's response.
 
+## Java
+
+Published artifact: `app.salable:salable-sdk` `1.0.0-beta.6` on Maven Central. Requires JDK 17.
+
+The client pins API version `v1` unless you pass `builder.version`. The harness calls the generated operations three times: the default client, `version("v1")`, and the same client with the `version` header removed. Subscription reads, including invoices, use the first subscription returned by the list call. Other writes that would change an existing record use an id that is not in the account.
+
+```bash
+cd java
+cp .env.example .env   # set SALABLE_API_KEY to a test secret key
+mvn -q compile exec:java
+```
+
+`SALABLE_API_KEY` can also be set in the environment instead of `java/.env`. A non-zero exit means the SDK could not build the request, or the pinned client and the explicit `v1` client disagreed. HTTP 4xx and 5xx are printed. A 401 on one route means that key is not allowed to call it. A 5xx is the server's response.
+
 ## Python
 
 Published package: `salable-sdk` `0.1.0b1` on PyPI (git tag `v0.1.0-beta.1` on `github.com/Salable/python-sdk`). Requires Python 3.12.
