@@ -53,3 +53,18 @@ cp .env.example .env   # set SALABLE_API_KEY to a test secret key
 ```
 
 `SALABLE_API_KEY` can also be set in the environment instead of `python/.env`. A non-zero exit means the SDK could not build the request, or the pinned client and the explicit `v1` client disagreed. HTTP 4xx and 5xx are printed. A 401 on one route means that key is not allowed to call it. A 5xx is the server's response.
+
+## Ruby
+
+Published gem: `salable-sdk` `1.0.0-beta.5` on RubyGems, pinned in `ruby/Gemfile` as `1.0.0.beta.5`. Requires Ruby 3.3.
+
+The client pins API version `v1` unless you pass `version:`. The harness discovers every generated request-builder method and calls it three times: the default client, `version: "v1"`, and the same client with the `version` header removed. Subscription reads, including invoices, use the first subscription returned by the list call. Other writes that would change an existing record use an id that is not in the account. Collection creates that return an id are deleted afterward when the SDK exposes a delete for that resource.
+
+```bash
+cd ruby
+bundle install
+cp .env.example .env   # set SALABLE_API_KEY to a test secret key
+bundle exec ruby harness.rb
+```
+
+`SALABLE_API_KEY` can also be set in the environment instead of `ruby/.env`. A non-zero exit means the SDK could not build the request, or the pinned client and the explicit `v1` client disagreed. HTTP 4xx and 5xx are printed. A 401 on one route means that key is not allowed to call it. A 5xx is the server's response.
