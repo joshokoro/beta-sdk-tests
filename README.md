@@ -68,3 +68,17 @@ bundle exec ruby harness.rb
 ```
 
 `SALABLE_API_KEY` can also be set in the environment instead of `ruby/.env`. A non-zero exit means the SDK could not build the request, or the pinned client and the explicit `v1` client disagreed. HTTP 4xx and 5xx are printed. A 401 on one route means that key is not allowed to call it. A 5xx is the server's response.
+
+## .NET
+
+Published package: `Salable.SDK` `1.0.0-beta.1` on NuGet, pinned in `dotnet/Salable.BetaTests.csproj`. Requires the .NET 10 runtime, or a newer runtime that can roll forward.
+
+The client pins API version `v1` unless you pass `version`. The harness discovers every generated request-builder method and calls it three times: the default client, `version: "v1"`, and the same client with the `version` header removed. Subscription reads, including invoices, use the first subscription returned by the list call. Other writes that would change an existing record use an id that is not in the account.
+
+```bash
+cd dotnet
+cp .env.example .env   # set SALABLE_API_KEY to a test secret key
+dotnet run
+```
+
+`SALABLE_API_KEY` can also be set in the environment instead of `dotnet/.env`. A non-zero exit means the SDK could not build the request, or the pinned client and the explicit `v1` client disagreed. HTTP 4xx and 5xx are printed. A 401 on one route means that key is not allowed to call it. A 5xx is the server's response.
