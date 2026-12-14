@@ -8,6 +8,8 @@ require (
 	github.com/salable/go-sdk v1.1.0
 )
 
+replace github.com/salable/go-sdk => /Users/josh/Desktop/Adaptavist/SALABLE/SDKS/go-sdk
+
 require (
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect

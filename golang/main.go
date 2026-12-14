@@ -13,6 +13,10 @@ import (
 )
 
 func main() {
+	if err := refreshModelRegistry(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 	apiKey := loadAPIKey()
 	if apiKey == "" {
 		fmt.Fprintln(os.Stderr, "set SALABLE_API_KEY or put it in .env")

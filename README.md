@@ -23,3 +23,17 @@ go run .
 ```
 
 A non-zero exit means the SDK could not build the request or decode the response, or the pinned client and the explicit `v1` client disagreed on whether a call failed that way. HTTP 4xx and 5xx are printed. A 401 on one route means that key is not allowed to call it. A 5xx is the server's response.
+
+## Python
+
+Published package: `salable-sdk` `0.1.0b1` on PyPI (git tag `v0.1.0-beta.1` on `github.com/Salable/python-sdk`). Requires Python 3.12.
+
+The client pins API version `v1` unless you pass `version`. The harness discovers every generated request-builder method and calls it three times: pinned `v1`, explicit `version="v1"`, and the same client with the `version` header removed. Item paths use an id that is not in the account. Collection creates that return an id are deleted afterward when the SDK exposes a delete for that resource.
+
+```bash
+cd python
+python3.12 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+cp .env.example .env   # set SALABLE_API_KEY to a test secret key
+.venv/bin/python harness.py
+```

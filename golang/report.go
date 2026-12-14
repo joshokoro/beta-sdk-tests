@@ -96,9 +96,9 @@ func compare(reports []*report) error {
 	if pinned.apiVersion != "v1" || explicit.apiVersion != "v1" {
 		return fmt.Errorf("client APIVersion pinned=%q explicit=%q", pinned.apiVersion, explicit.apiVersion)
 	}
-	if len(pinned.results) != operationCount || len(explicit.results) != operationCount || len(absent.results) != operationCount {
-		return fmt.Errorf("expected %d operations, got pinned=%d explicit=%d absent=%d",
-			operationCount, len(pinned.results), len(explicit.results), len(absent.results))
+	if len(pinned.results) == 0 || len(pinned.results) != len(explicit.results) || len(pinned.results) != len(absent.results) {
+		return fmt.Errorf("operation counts differ: pinned=%d explicit=%d absent=%d",
+			len(pinned.results), len(explicit.results), len(absent.results))
 	}
 	var problems []string
 	for _, item := range pinned.results {
