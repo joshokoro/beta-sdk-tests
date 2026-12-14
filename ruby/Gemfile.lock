@@ -1,0 +1,77 @@
+GEM
+  remote: https://rubygems.org/
+  specs:
+    faraday (2.16.0)
+      faraday-net_http (>= 2.0, < 3.6)
+      json
+      logger
+    faraday-net_http (3.5.0)
+      net-http (~> 0.5)
+    iso8601 (0.13.0)
+    json (3.1.0)
+    logger (1.7.0)
+    microsoft_kiota_abstractions (0.25.3)
+      iso8601 (~> 0.13.0)
+      stduritemplate (>= 2.0.13, < 2.1.0)
+    microsoft_kiota_faraday (0.25.3)
+      faraday (~> 2.7, >= 2.7.2)
+      microsoft_kiota_abstractions (= 0.25.3)
+    microsoft_kiota_serialization_form (0.25.3)
+      microsoft_kiota_abstractions (= 0.25.3)
+      uuidtools (>= 2.2, < 3.1)
+    microsoft_kiota_serialization_json (0.25.3)
+      json (>= 2.6.3, < 3.2.0)
+      microsoft_kiota_abstractions (= 0.25.3)
+      uuidtools (>= 2.2, < 3.1)
+    microsoft_kiota_serialization_multipart (0.25.3)
+      microsoft_kiota_abstractions (= 0.25.3)
+    microsoft_kiota_serialization_text (0.25.3)
+      microsoft_kiota_abstractions (= 0.25.3)
+      uuidtools (>= 2.2, < 3.1)
+    net-http (0.11.0)
+      net-protocol (>= 0.3.0)
+      uri (>= 0.11.1)
+    net-protocol (0.4.0)
+      timeout
+    salable-sdk (1.0.0.beta.4)
+      faraday (~> 2.7, >= 2.7.2)
+      microsoft_kiota_abstractions (~> 0.25.1)
+      microsoft_kiota_faraday (~> 0.25.1)
+      microsoft_kiota_serialization_form (~> 0.25.1)
+      microsoft_kiota_serialization_json (~> 0.25.1)
+      microsoft_kiota_serialization_multipart (~> 0.25.1)
+      microsoft_kiota_serialization_text (~> 0.25.1)
+    stduritemplate (2.0.13)
+    timeout (0.6.1)
+    uri (1.1.3)
+    uuidtools (3.0.0)
+
+PLATFORMS
+  arm64-darwin-24
+  ruby
+
+DEPENDENCIES
+  salable-sdk (= 1.0.0.beta.4)
+
+CHECKSUMS
+  faraday (2.16.0) sha256=61129eff2d33a61d95d659de0abc553f53a9b9cca876495498a8b1ed711666a6
+  faraday-net_http (3.5.0) sha256=2e7094c34e38754ee048cc3df47376f8657005d9375f8473bce1c3b526a22e36
+  iso8601 (0.13.0) sha256=298c2b15b7be5fa95a1372813d36a2257656cd8e906dfbc1f5cb409851425aa2
+  json (3.1.0) sha256=3ce7ccf8fde58960177a3a756c31f292a4c1e1dedee884547096a5b0604e3bd8
+  logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
+  microsoft_kiota_abstractions (0.25.3) sha256=ed4b0b7ba4d81f63a4e8c9f61e8fb0760e8a9f0bda72089916839d6e758e5098
+  microsoft_kiota_faraday (0.25.3) sha256=dd45f0d90161d21d5f604b1305475bb97436591815b0ad1d393c34c3f301a3b8
+  microsoft_kiota_serialization_form (0.25.3) sha256=d27c9f9f6bf6a924c894cf4725f9721bfe9fa6b18f4e3a199185c29a5ef3cabc
+  microsoft_kiota_serialization_json (0.25.3) sha256=71008baff31e8c5498fde92c8ba4f0081c3f48f7843fd2a7aa6a71f4d044901c
+  microsoft_kiota_serialization_multipart (0.25.3) sha256=a0b6057626b6d302d452bbbc80ab2f6be6af65933c2a989df48e465054516e74
+  microsoft_kiota_serialization_text (0.25.3) sha256=3600d7b9e9924beceb1adfd24ffab5dde8309eb2ede5b370c36595a798c1c248
+  net-http (0.11.0) sha256=852c8f8f52c1d97923d49b773355d84fb2b8fb5122f0598181c1e5efec00ccbf
+  net-protocol (0.4.0) sha256=f9f90c8c6f64794a45160bf422177a336db12809de3beeeaa26b88fcd2e8c853
+  salable-sdk (1.0.0.beta.4) sha256=13d10dccdafdff5fdcadd65fac4d39e7b951f8ac9cdcc057a5076fdad5ac38f2
+  stduritemplate (2.0.13) sha256=8eeb7bb7db5232f37b1a0c4c4493d7d2035b57d1c982ee668333e6885e5b7f46
+  timeout (0.6.1) sha256=78f57368a7e7bbadec56971f78a3f5ecbcfb59b7fcbb0a3ed6ddc08a5094accb
+  uri (1.1.3) sha256=7b986f923a60080ee7ca286604c8649f22a9f29a96792e1d18e72fab40cef1bc
+  uuidtools (3.0.0) sha256=47a3d4d20e728f522c675be8bc4e001252db39864c97deb194dc543b153a4be8
+
+BUNDLED WITH
+  4.0.23
