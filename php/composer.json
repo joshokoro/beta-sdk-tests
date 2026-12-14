@@ -1,0 +1,13 @@
+{
+  "name": "salable/beta-sdk-tests-php",
+  "description": "Live checks for the published Salable PHP SDK",
+  "require": {
+    "php": "^8.2",
+    "salable/sdk": "1.0.0-beta.5"
+  },
+  "minimum-stability": "beta",
+  "prefer-stable": true,
+  "config": {
+    "sort-packages": true
+  }
+}
