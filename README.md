@@ -71,7 +71,9 @@ bundle exec ruby harness.rb
 
 ## .NET
 
-Published package: `Salable.SDK` `1.0.0-beta.1` on NuGet, pinned in `dotnet/Salable.BetaTests.csproj`. Requires the .NET 10 runtime, or a newer runtime that can roll forward.
+Published package: `Salable.SDK` `1.0.0-beta.5` on NuGet, pinned in `dotnet/Salable.BetaTests.csproj`. Requires the .NET 10 runtime, or a newer runtime that can roll forward.
+
+Against `1.0.0-beta.5`, all 119 operations completed with 0 client failures in the default, explicit `v1`, and no-version-header modes (34 ok, 85 reached the server). Pinned and explicit `v1` agreed. API key list, get, and create return 401. Subscription invoices reach the server and return 500. The duplicate path-and-query `id` crash is gone. The .NET release workflow fast-forwards the local branch to origin before semantic-release, so a push to beta can publish to NuGet.
 
 The client pins API version `v1` unless you pass `version`. The harness discovers every generated request-builder method and calls it three times: the default client, `version: "v1"`, and the same client with the `version` header removed. Subscription reads, including invoices, use the first subscription returned by the list call. Other writes that would change an existing record use an id that is not in the account.
 

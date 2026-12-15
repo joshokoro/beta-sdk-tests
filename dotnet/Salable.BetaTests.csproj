@@ -8,6 +8,6 @@
     <RootNamespace>Salable.BetaTests</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Salable.SDK" Version="1.0.0-beta.1" />
+    <PackageReference Include="Salable.SDK" Version="1.0.0-beta.5" />
   </ItemGroup>
 </Project>
